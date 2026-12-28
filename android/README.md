@@ -1,5 +1,7 @@
 # ANTI 2.6.2 cho Android
 
+**Cài lần đầu hoặc bị xám công tắc quyền?** Xem [hướng dẫn cài đặt từng bước](../HUONG-DAN-CAI-DAT.md).
+
 ## Cài cập nhật
 
 1. Dùng Android 8 trở lên. Xuất bản sao lưu từ ANTI đang dùng, rồi tải [ANTI-2.6.2.apk](https://github.com/Dinchuz/ANTI-/releases/download/android-v2.6.2/ANTI-2.6.2.apk) về điện thoại. Giữ nguyên ANTI cũ. Mở tệp và chọn **Cập nhật**. Nếu Android báo xung đột chữ ký, dừng ở đó để giữ dữ liệu. [Cài ứng dụng từ tệp APK](https://support.google.com/android/answer/9457058?hl=vi).

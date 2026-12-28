@@ -2,7 +2,7 @@
 
 Mở mạng xã hội theo thói quen? ANTI giúp bạn dừng một nhịp để chọn quay ra, làm việc cần làm hoặc hẹn giờ giải trí. Bạn chọn ứng dụng muốn được nhắc và giờ đi ngủ của mình.
 
-**[Tải ANTI-2.6.2.apk](https://github.com/Dinchuz/ANTI-/releases/download/android-v2.6.2/ANTI-2.6.2.apk)** · [Hướng dẫn cài đặt và kiểm tra tệp](https://github.com/Dinchuz/ANTI-/releases/tag/android-v2.6.2)
+**[Tải ANTI-2.6.2.apk](https://github.com/Dinchuz/ANTI-/releases/download/android-v2.6.2/ANTI-2.6.2.apk)** · [Hướng dẫn cài đặt từng bước](HUONG-DAN-CAI-DAT.md)
 
 Dành cho Android 8 trở lên. Bản thử nghiệm tiếng Việt, hoạt động ngoại tuyến, không cần tài khoản.
 
@@ -12,12 +12,20 @@ Dành cho Android 8 trở lên. Bản thử nghiệm tiếng Việt, hoạt đ�
 - **Tôi có việc gấp** cho chọn 1, 5 hoặc 10 phút. Nếu chưa xong, bạn có thể thêm 5 phút một lần. Bạn cũng có thể nhờ ANTI nhắc lại mục đích khi mở lại trong 10 phút.
 - [Tải ảnh QR để chia sẻ](https://github.com/Dinchuz/ANTI-/releases/download/android-v2.6.2/ANTI-2.6.2-QR-Facebook.png)
 
-## Dùng thử
+## Cài đặt
 
-1. Cài tệp APK từ đường dẫn trên. Nếu đã có ANTI, chọn **Cập nhật** để giữ dữ liệu.
-2. Muốn thử ngay mà chưa cấp quyền, chọn **Dùng thủ công**, vào **Cài đặt → Ứng dụng**, chọn một ứng dụng và ghim lối tắt. Dùng lối tắt có chữ ANTI để được hỏi trước khi mở.
-3. Muốn ANTI tự hiện khi phát hiện mở ứng dụng, vào **Cài đặt → Kiểm tra**. Cấp quyền truy cập dữ liệu sử dụng, thông báo và hiển thị trên ứng dụng khác. Quay lại ANTI và chọn **Bật tự hiện**.
-4. Chọn một ứng dụng ở mức **Cả ngày** và thử mở khi không còn hẹn giờ. Trong **Cài đặt → Kiểm tra** bạn có thể xem lần nhắc gần nhất và tắt tính năng.
+Phần lớn thao tác nằm trong **Cài đặt của điện thoại**, không phải trong ANTI. Mất khoảng 5 phút.
+
+1. **Cài APK.** Mở file vừa tải. Máy chặn thì bấm **Cài đặt**, bật **Cho phép từ nguồn này** rồi cài. Đã có ANTI thì chọn **Cập nhật** để giữ dữ liệu.
+2. **Mở khóa nếu công tắc bị xám.** Thường gặp từ Android 15. Trong Cài đặt điện thoại, tìm **Truy cập dữ liệu sử dụng → ANTI** và chạm thử công tắc. Sau đó vào **Cài đặt → Ứng dụng → ANTI → nút ba chấm → Cho phép các chế độ cài đặt bị hạn chế**.
+3. **Bật 3 quyền** cho ANTI trong Cài đặt điện thoại: **Truy cập dữ liệu sử dụng**, **Hiện trên các ứng dụng khác** và **Thông báo**. Máy Xiaomi, Redmi, POCO cần kiểm tra thêm quyền chạy nền.
+4. **Quay lại ANTI**, chọn **Thiết lập tự hiện → Bật tự hiện**. Mở thử TikTok, ANTI hiện ra hỏi là được. Sau khi khởi động lại máy, vào **Cài đặt → Kiểm tra** để bật lại.
+
+**[Xem hướng dẫn đầy đủ, có ảnh từng bước và cách xử lý lỗi](HUONG-DAN-CAI-DAT.md)**
+
+![Mở khóa công tắc bị xám](Huong-dan-cai-dat/2-Mo-khoa-cong-tac.png)
+
+Không muốn cấp quyền? Chọn **Dùng thủ công**, vào **Cài đặt → Ứng dụng** trong ANTI, chọn một ứng dụng và ghim lối tắt. Dùng lối tắt có chữ ANTI để được hỏi trước khi mở.
 
 ## Quyền riêng tư và giới hạn
 
