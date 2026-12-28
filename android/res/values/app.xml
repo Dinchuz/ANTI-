@@ -1,0 +1,14 @@
+<resources>
+    <string name="pause_shortcut">Dừng lướt</string>
+    <style name="Anti" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#11111D</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#FFCCA3</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:statusBarColor">#11111D</item>
+        <item name="android:navigationBarColor">#11111D</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+</resources>

@@ -1,0 +1,10 @@
+/android/build/
+/android/local.properties
+/.android-tools/
+*.apk
+*.idsig
+*.keystore
+*.jks
+*.dpapi
+*.anti
+.env

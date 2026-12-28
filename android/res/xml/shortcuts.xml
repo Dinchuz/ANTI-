@@ -1,0 +1,7 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="pause" android:icon="@drawable/icon"
+        android:shortcutShortLabel="@string/pause_shortcut">
+        <intent android:action="vn.anti.gate.PAUSE"
+            android:targetPackage="vn.anti.gate" android:targetClass="vn.anti.gate.MainActivity"/>
+    </shortcut>
+</shortcuts>
