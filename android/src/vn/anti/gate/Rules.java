@@ -9,6 +9,7 @@ final class Rules {
     enum Phase {
         DAY, WIND_DOWN, NIGHT, REST, TONIGHT;
         boolean night() { return this == NIGHT || this == TONIGHT; }
+        boolean urgentOnly() { return this == REST || night(); }
     }
     enum Web { MANUAL, EVENING, ALWAYS, REST_ONLY }
 
@@ -61,8 +62,12 @@ final class Rules {
         return times;
     }
 
-    static boolean shortWork(Phase phase, int previous) {
+    static boolean repeatedWork(Phase phase, int previous) {
         return previous >= (phase == Phase.DAY ? 2 : 1);
+    }
+
+    static boolean urgentWork(Phase phase, int previous) {
+        return phase.urgentOnly() || repeatedWork(phase, previous);
     }
 
     static boolean validRest(int minutes) {
@@ -103,15 +108,15 @@ final class Rules {
     }
 
     static boolean allowed(Phase phase, boolean work, int minutes, boolean extension) {
+        return allowed(phase, work, minutes, extension, false);
+    }
+
+    static boolean allowed(Phase phase, boolean work, int minutes, boolean extension, boolean urgent) {
         if (!Ticket.valid(work, minutes)) return false;
-        if (extension) return phase == Phase.DAY && minutes == 5;
-        switch (phase) {
-            case TONIGHT:
-            case REST: return work && minutes == 1;
-            case NIGHT: return work && minutes <= 5;
-            case WIND_DOWN: return minutes <= 5;
-            default: return true;
-        }
+        // Eligibility for an extension depends on the original ticket (see mayExtend).
+        if (extension) return minutes == 5 && (urgent || phase.urgentOnly() ? work : phase == Phase.DAY);
+        if (phase.urgentOnly() || urgent) return work && minutes <= 10;
+        return phase != Phase.WIND_DOWN || minutes <= 5;
     }
 
     static long duration(Ledger b, long now, ZoneId zone, Phase phase, int minutes, long shared) {
@@ -153,7 +158,9 @@ final class Rules {
     }
 
     static boolean mayExtend(boolean exists, boolean used, boolean work, boolean sharedUsed,
-                             boolean sameSession, Phase phase) {
-        return exists && phase == Phase.DAY && !used && (work || (!sharedUsed && sameSession));
+                             boolean sameSession, Phase phase, boolean urgent) {
+        if (!exists || used) return false;
+        if (work && urgent) return true;
+        return phase == Phase.DAY && (work || (!sharedUsed && sameSession));
     }
 }

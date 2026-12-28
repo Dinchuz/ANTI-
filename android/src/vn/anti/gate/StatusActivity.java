@@ -38,7 +38,7 @@ public final class StatusActivity extends Activity {
         Store store = Store.get(this);
         new Reminders(this);
         boolean usage = Reminders.usage(this);
-        boolean notices = Reminders.notifications(this);
+        boolean notices = Reminders.remindersEnabled(this);
         boolean active = UsageMonitor.connected && usage && notices;
         boolean permission = UsageMonitor.permitted(this);
         boolean auto = active && store.autoDoor() && permission;
@@ -49,7 +49,7 @@ public final class StatusActivity extends Activity {
             ui.option(usage ? "✓  Đã có quyền sử dụng" : "1. Cho phép truy cập sử dụng", this::usageSettings);
             if (!usage) line("Chọn ANTI, bật quyền truy cập dữ liệu sử dụng rồi quay lại.");
             ui.option(notices ? "✓  Đã cho phép thông báo" : "2. Cho phép thông báo", this::askNotifications);
-            line("Thông báo trạng thái có nút tắt. Chạy nền có thể tốn thêm pin.");
+            line("Giữ bật “Nhắc khi mở và hết giờ”. Bạn có thể ẩn riêng thông báo trạng thái.");
             line("Sau bước này bạn có thể bật màn hình tự hiện hoặc chỉ dùng thông báo.");
             if (permission) ui.link("Quản lý quyền hiển thị", this::overlaySettings);
             ui.minor("Dùng thủ công", this::manual);
@@ -66,6 +66,11 @@ public final class StatusActivity extends Activity {
             if (permission) ui.main(starting ? "Đang bật…" : "Bật tự hiện", () -> enable(true));
             else ui.main("Mở quyền hiển thị", this::overlaySettings);
         }
+        boolean visible = Reminders.statusVisible(this);
+        ui.option(visible ? "Ẩn thông báo trạng thái" : "Hiện lại thông báo trạng thái",
+                this::statusSettings);
+        line(visible ? "Chỉ tắt “Trạng thái ANTI” ở màn hình tiếp theo. ANTI vẫn chạy nền."
+                : "Đã ẩn “Trạng thái ANTI”. Lời nhắc khi mở ứng dụng và hết giờ vẫn được bật.");
         if (active) {
             long time = store.promptTime();
             if (time != 0) {
@@ -92,7 +97,7 @@ public final class StatusActivity extends Activity {
             ui.minor("Chỉ dùng thông báo", () -> enable(false));
             ui.link("Dùng thủ công", this::manual);
         }
-        if (!active) line("Khi bật, ANTI chạy nền với thông báo trạng thái và có thể tốn thêm pin.");
+        if (!active) line("Chạy nền có thể tốn thêm pin.");
         else line("Sau khi khởi động lại điện thoại, hãy vào đây để bật lại.");
         ui.link("Quản lý quyền trên điện thoại", this::permissions);
     }
@@ -155,6 +160,17 @@ public final class StatusActivity extends Activity {
             asked = true;
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 25);
         } else noticeSettings();
+    }
+
+    private void statusSettings() {
+        try {
+            startActivity(new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())
+                    .putExtra(Settings.EXTRA_CHANNEL_ID, Reminders.RUN));
+        } catch (RuntimeException unavailable) {
+            message("Chọn riêng mục “Trạng thái ANTI” trong danh sách thông báo.");
+            noticeSettings();
+        }
     }
 
     private void noticeSettings() {

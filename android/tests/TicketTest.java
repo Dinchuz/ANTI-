@@ -146,19 +146,37 @@ public final class TicketTest {
         check("Cut a ticket at bedtime", duration(b,bed-500,zone,WIND_DOWN,5,0)==500);
         check("Join existing time", duration(b,bed-60*MINUTE,zone,DAY,15,73123)==73123);
         check("New work time", duration(b,wake,zone,DAY,1,0)==MINUTE);
-        check("Rest emergency route", allowed(REST,true,1,false) && !allowed(REST,true,5,false)
-                && !allowed(REST,false,5,false));
-        check("Short night work only", allowed(NIGHT,true,5,false) && !allowed(NIGHT,true,10,false)
-                && !allowed(NIGHT,false,5,false));
+        for (Phase p : new Phase[]{REST, NIGHT, TONIGHT}) {
+            check("Urgent durations " + p, allowed(p,true,1,false) && allowed(p,true,5,false)
+                    && allowed(p,true,10,false) && !allowed(p,true,15,false) && !allowed(p,true,2,false));
+            check("No entertainment even on extension " + p, !allowed(p,false,5,false)
+                    && !allowed(p,false,5,true) && !mayExtend(true,false,false,false,true,p,true));
+            check("Only five more minutes " + p, allowed(p,true,5,true)
+                    && !allowed(p,true,1,true) && !allowed(p,true,10,true));
+            check("One urgent extension only " + p, mayExtend(true,false,true,true,false,p,true)
+                    && !mayExtend(true,true,true,false,false,p,true)
+                    && !mayExtend(false,false,true,false,false,p,true)
+                    && !mayExtend(true,false,true,false,false,p,false));
+            check("Remind but retain choices " + p, repeatedWork(p,1)
+                    && urgentWork(p,1) && urgentWork(p,4) && !repeatedWork(p,0));
+            check("Urgent expiry before quiet prompt " + p,
+                    choose(true,p,false,true,true,true,true)==Prompt.EXPIRED
+                    && choose(true,p,true,true,false,true,true)==Prompt.NONE);
+        }
+        check("Urgency doesn't open an entertainment extension",
+                !allowed(DAY,false,5,true,true) && !allowed(WIND_DOWN,false,5,true,true));
+        check("Urgent extension survives end of rest", mayExtend(true,false,true,false,false,WIND_DOWN,true)
+                && mayExtend(true,false,true,false,false,DAY,true));
         check("Wind-down limit", allowed(WIND_DOWN,false,5,false) && !allowed(WIND_DOWN,false,10,false));
-        check("Extension once, by day", allowed(DAY,false,5,true) && !allowed(WIND_DOWN,true,5,true)
-                && !allowed(NIGHT,true,5,true) && !allowed(REST,true,5,true));
-        check("Extension on first session", mayExtend(true,false,false,false,true,DAY));
-        check("No second extension", !mayExtend(true,true,true,false,true,DAY));
-        check("Cannot extend on another app", !mayExtend(true,false,false,true,true,DAY));
-        check("Old session cannot be extended", !mayExtend(true,false,false,false,false,DAY));
-        check("Missing ticket cannot be extended", !mayExtend(false,false,true,false,false,DAY));
-        check("Work independent", mayExtend(true,false,true,true,false,DAY));
+        check("Ordinary extensions by day only", allowed(DAY,false,5,true) && !allowed(WIND_DOWN,false,5,true)
+                && !allowed(WIND_DOWN,true,5,true) && allowed(WIND_DOWN,true,5,true,true)
+                && !mayExtend(true,false,true,false,false,WIND_DOWN,false));
+        check("Extension on first session", mayExtend(true,false,false,false,true,DAY,false));
+        check("No second extension", !mayExtend(true,true,true,false,true,DAY,false));
+        check("Cannot extend on another app", !mayExtend(true,false,false,true,true,DAY,false));
+        check("Old session cannot be extended", !mayExtend(true,false,false,false,false,DAY,false));
+        check("Missing ticket cannot be extended", !mayExtend(false,false,true,false,false,DAY,false));
+        check("Work independent", mayExtend(true,false,true,true,false,DAY,false));
         check("Manual stays manual", !autoWeb(Web.MANUAL,REST) && !autoWeb(Web.MANUAL,NIGHT));
         check("Opt-in browser scope", !autoWeb(Web.EVENING,DAY) && autoWeb(Web.EVENING,WIND_DOWN)
                 && autoWeb(Web.EVENING,NIGHT) && autoWeb(Web.EVENING,REST) && autoWeb(Web.ALWAYS,DAY));
@@ -205,10 +223,17 @@ public final class TicketTest {
         b.add(WEB, Kind.EXTEND, now - MINUTE);
         b.add(FACEBOOK, Kind.TURN, now - 1);
         check("Rolling ten minutes excludes exact cutoff", workCount(b, now) == 1);
-        check("Second work ticket restricted at night", shortWork(NIGHT,1) && shortWork(WIND_DOWN,1)
-                && !shortWork(NIGHT,0) && !shortWork(DAY,1));
+        check("Urgent entry for night or repeated work before bed", urgentWork(NIGHT,1) && urgentWork(WIND_DOWN,1)
+                && urgentWork(NIGHT,0) && !urgentWork(DAY,1) && !urgentWork(WIND_DOWN,0));
+        for (Phase p : new Phase[]{DAY, WIND_DOWN}) {
+            check("Choice retained for repeated work " + p, allowed(p,true,10,false,true)
+                    && allowed(p,true,5,false,true) && allowed(p,true,1,false,true)
+                    && !allowed(p,true,15,false,true) && !allowed(p,false,5,false,true));
+        }
+        check("Normal work times preserved", allowed(DAY,true,15,false,false)
+                && !allowed(WIND_DOWN,true,10,false,false));
         b.add(TIKTOK, Kind.WORK, now);
-        check("Third ticket restricted across apps", shortWork(DAY,workCount(b, now)));
+        check("Third ticket uses urgent choices across apps", urgentWork(DAY,workCount(b, now)));
         Switches swaps = new Switches();
         check("Same app windows are not switches", !swaps.visit(X,now)
                 && !swaps.visit(X,now+1) && !swaps.visit(X,now+2));
@@ -244,9 +269,6 @@ public final class TicketTest {
         check("One-night boundaries", phase(b,bed-30*MINUTE-1,zone,0,true) == DAY
                 && phase(b,bed-30*MINUTE,zone,0,true) == TONIGHT
                 && phase(b,wake-1,zone,0,true) == TONIGHT && phase(b,wake,zone,0,true) == DAY);
-        check("One-night emergency access", allowed(TONIGHT,true,1,false)
-                && !allowed(TONIGHT,true,5,false) && !allowed(TONIGHT,false,5,false)
-                && !allowed(TONIGHT,true,5,true));
         check("Rest has priority over tonight", phase(b,bed,zone,1,true) == REST);
         check("Active ticket stops at wind down", duration(b,bed-31*MINUTE,zone,DAY,15,0,true)==MINUTE
                 && duration(b,bed-31*MINUTE,zone,DAY,5,2*MINUTE,true)==MINUTE);
@@ -663,6 +685,16 @@ public final class TicketTest {
                 && freeTime(b,t("2026-12-27T22:45"),zone,false)==15*MINUTE);
 
         Purposes notes=new Purposes();
+        notes.rememberUrgent(X,100,"  Gọi về nhà  ");
+        check("Repeat note private to app", notes.recentUrgent(WEB,150)==null
+                && "Gọi về nhà".equals(notes.recentUrgent(X,150)));
+        check("Urgent reminder exact cutoff", notes.recentUrgent(X,100+10*MINUTE)==null);
+        notes.rememberUrgent(X,200,"Gọi lại");
+        notes.rememberUrgent(X,300,null);
+        check("New urgent visit without opt-in forgets previous",notes.recentUrgent(X,400)==null);
+        notes.rememberUrgent(X,400,"Gọi lại");
+        notes.clear();
+        check("Wipe clears repeat reminder",notes.recentUrgent(X,500)==null);
         notes.replace(X,100,"  Nhắn Minh  ");
         check("Private reminder only for that app and timer",notes.take(WEB,100,100)==null
                 && notes.take(X,90,100)==null && notes.take(X,100,99)==null);

@@ -261,18 +261,23 @@ final class Store {
         return prefs.contains(app.name()) && prefs.getInt("boot." + app, -2) == boot;
     }
 
+    boolean urgent(Target app) {
+        return hasTicket(app) && work(app) && prefs.getBoolean("urgent." + app, false);
+    }
+
     boolean canExtend(Target app) {
-        if (work(app) && workCount(book, System.currentTimeMillis()) > 2) return false;
+        if (left(app) > 0) return false;
+        if (!urgent(app) && work(app) && workCount(book, System.currentTimeMillis()) > 2) return false;
         return Rules.mayExtend(hasTicket(app), prefs.getBoolean("extra." + app, false),
                 work(app), prefs.getBoolean("playExtra", false),
-                prefs.getLong(app.name(), 0) == prefs.getLong("play", -1), phase());
+                prefs.getLong(app.name(), 0) == prefs.getLong("play", -1), phase(), urgent(app));
     }
 
     private SharedPreferences.Editor clearTickets() {
         purposes.clear();
         SharedPreferences.Editor edit = prefs.edit().remove("play").remove("boot.play").remove("playExtra");
         for (Target t : book.enabled) {
-            edit.remove(t.name()).remove("boot." + t).remove("work." + t).remove("extra." + t);
+            edit.remove(t.name()).remove("boot." + t).remove("work." + t).remove("extra." + t).remove("urgent." + t);
         }
         return edit;
     }
@@ -282,6 +287,10 @@ final class Store {
     void cancelRest() {
         book.stops.endRest(SystemClock.elapsedRealtime());
         prefs.edit().remove("rest").remove("boot.rest").apply();
+    }
+
+    String recentUrgent(Target app) {
+        return purposes.recentUrgent(app, SystemClock.elapsedRealtime());
     }
 
     String takePurpose(Target app) {
@@ -306,23 +315,22 @@ final class Store {
     void revoke(Target app) {
         purposes.remove(app);
         prefs.edit().remove(app.name()).remove("boot." + app).remove("work." + app)
-                .remove("extra." + app).apply();
+                .remove("extra." + app).remove("urgent." + app).apply();
     }
 
-    boolean enter(Target app, boolean work, int minutes, boolean extra, String purpose) {
+    boolean enter(Target app, boolean work, int minutes, boolean extra, String purpose, boolean urgentChoice) {
         long now = System.currentTimeMillis();
         ZoneId zone = ZoneId.systemDefault();
         boolean plan = tonight(now, zone);
         Phase phase = Rules.phase(book, now, zone, restLeft(), plan);
-        if (!Rules.allowed(phase, work, minutes, extra) || (extra && !canExtend(app))) {
-            return false;
-        }
-        boolean urgent = work && !extra && (phase == Phase.REST || phase == Phase.TONIGHT
-                || shortWork(phase, workCount(book, now)));
-        if (urgent && minutes != 1) return false;
+        boolean urgent = work && (extra ? urgent(app) : urgentWork(phase, workCount(book, now)));
+        if (work && !extra && urgent != urgentChoice) return false;
+        if (!Rules.allowed(phase, work, minutes, extra, urgent)
+                || (extra && (work != work(app) || !canExtend(app)))) return false;
         long elapsed = SystemClock.elapsedRealtime();
         long shared = work || extra ? 0 : playLeft();
-        long until = elapsed + Rules.duration(book, now, zone, phase, minutes, shared, plan);
+        long until = elapsed + (urgent ? minutes * MINUTE
+                : Rules.duration(book, now, zone, phase, minutes, shared, plan));
         SharedPreferences.Editor edit = prefs.edit();
         if (!work) {
             book.stops.played(app, elapsed);
@@ -339,12 +347,17 @@ final class Store {
             }
             edit.putLong("play", until).putInt("boot.play", boot).putBoolean("playExtra", used);
         }
+        if (work && !extra) {
+            purposes.rememberUrgent(app, elapsed, urgent ? purpose : null);
+            if (urgent && purpose != null) handler.postDelayed(expire, 10 * MINUTE);
+        }
         purposes.replace(app, until, work ? purpose : null);
         if (work && purpose != null) handler.postDelayed(expire, until - elapsed + Purposes.GRACE + 1);
         book.add(app, extra ? Ledger.Kind.EXTEND : work ? Ledger.Kind.WORK
                 : shared > 0 ? Ledger.Kind.JOIN : Ledger.Kind.ONCE, now);
         edit.putInt("boot." + app, boot).putBoolean("work." + app, work)
-                .putLong(app.name(), until).putBoolean("extra." + app, extra || urgent)
+                .putBoolean("urgent." + app, urgent)
+                .putLong(app.name(), until).putBoolean("extra." + app, extra)
                 .putString("book", encoded()).apply();
         return true;
     }

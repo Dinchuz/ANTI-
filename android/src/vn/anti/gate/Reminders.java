@@ -23,6 +23,7 @@ final class Reminders {
         NotificationChannel running = new NotificationChannel(RUN, "Trạng thái ANTI",
                 NotificationManager.IMPORTANCE_LOW);
         running.setShowBadge(false);
+        running.setDescription("Có thể tắt riêng mục này. ANTI vẫn nhắc khi mở ứng dụng và hết giờ.");
         NotificationChannel ask = new NotificationChannel(ASK, "Nhắc khi mở và hết giờ",
                 NotificationManager.IMPORTANCE_HIGH);
         ask.setShowBadge(false);
@@ -40,16 +41,21 @@ final class Reminders {
         } catch (RuntimeException unavailable) { return false; }
     }
 
-    static boolean notifications(Context context) {
+    static boolean statusVisible(Context context) {
+        NotificationChannel channel = context.getSystemService(NotificationManager.class)
+                .getNotificationChannel(RUN);
+        return channel != null && channel.getImportance() != NotificationManager.IMPORTANCE_NONE;
+    }
+
+    // Android still receives the foreground notification. Hiding its channel
+    // must not disable detection or the separate reminder fallback.
+    static boolean remindersEnabled(Context context) {
         NotificationManager nm = context.getSystemService(NotificationManager.class);
         if (!nm.areNotificationsEnabled() || (Build.VERSION.SDK_INT >= 33 &&
                 context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
                     != PackageManager.PERMISSION_GRANTED)) return false;
-        for (String id : new String[]{ASK, RUN}) {
-            NotificationChannel channel = nm.getNotificationChannel(id);
-            if (channel != null && channel.getImportance() == NotificationManager.IMPORTANCE_NONE) return false;
-        }
-        return true;
+        NotificationChannel ask = nm.getNotificationChannel(ASK);
+        return ask != null && ask.getImportance() != NotificationManager.IMPORTANCE_NONE;
     }
 
     private PendingIntent screen(int request, Intent intent) {
@@ -83,7 +89,7 @@ final class Reminders {
         String title, description = "Chạm để chọn thời gian.";
         switch (kind) {
             case EXPIRED:
-                title = store.work(app) ? "Đã hết giờ. Xong việc chưa?" : "Đã hết giờ giải trí";
+                title = store.work(app) ? "Việc của bạn xong chưa?" : "Đã hết giờ giải trí";
                 description = "Chạm để xem lại.";
                 break;
             case SWITCH: title = "Bạn vừa đổi ứng dụng 3 lần"; break;

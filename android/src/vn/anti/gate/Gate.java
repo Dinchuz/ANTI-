@@ -33,7 +33,7 @@ final class Gate {
     private CheckBox recall;
     private String purpose;
     private long waitUntil;
-    private boolean joining, repeatedNight;
+    private boolean joining, repeatedNight, urgentChoice;
     private final Runnable tick = this::refresh;
 
     Gate(Window window, Target app, Runnable settings, Runnable close, Runnable goHome) {
@@ -58,7 +58,8 @@ final class Gate {
             question = store.book.question(now(), ZoneId.systemDefault());
             if (question == null) saved = Page.START;
         }
-        if (state.getString("phase", "").equals(store.phase().name())) {
+        if (state.getString("phase", "").equals(store.phase().name())
+                || (saved == Page.EXPIRED && store.urgent(app))) {
             render(saved);
             if (field != null && saved == Page.REVIEW) field.setText(state.getString("text", ""));
         } else root();
@@ -145,7 +146,8 @@ final class Gate {
             return;
         }
         if (phase != store.phase() && page != Page.SETUP && page != Page.REVIEW) {
-            root();
+            if (page == Page.EXPIRED && store.urgent(app)) render(Page.EXPIRED);
+            else root();
             return;
         }
         if (countdown != null) countdown.setText("Còn lại  ·  " + timer(store.restLeft()));
@@ -170,7 +172,7 @@ final class Gate {
         stop();
         phase = store.phase();
         if ((next == Page.ONCE || next == Page.REMEMBER) && (phase == Phase.REST || phase.night())) next = Page.GATE;
-        if (next == Page.EXPIRED && (phase.night() || phase == Phase.REST)) next = Page.GATE;
+        if (next == Page.EXPIRED && (!store.hasTicket(app) || (phase.urgentOnly() && !store.work(app)))) next = Page.GATE;
         if (next != Page.EXPIRED) purpose = null;
         int secure = android.view.WindowManager.LayoutParams.FLAG_SECURE;
         if (next == Page.WORK || purpose != null || next == Page.URGE) window.addFlags(secure);
@@ -182,6 +184,7 @@ final class Gate {
         countdown = null;
         playButton = null;
         joining = false;
+        urgentChoice = page == Page.WORK && Rules.urgentWork(phase, workCount(store.book, now()));
         boolean menu = manual && (page == Page.START || page == Page.SETUP);
         Screen ui = new Screen(window, atDoor ? app.title : "", menu ? settings : null);
         switch (page) {
@@ -207,7 +210,7 @@ final class Gate {
                         ? (nightPlan ? store.book.nightActions : store.book.actions)[previousAction]
                         : nightPlan ? "Mang máy đến chỗ sạc nhé?" : "Thử đứng lên và để máy xa tầm tay.";
                 ui.title(plan);
-                ui.option("Tôi có việc cần", () -> render(Page.WORK));
+                workOption(ui);
                 ui.main("Đặt máy xuống", () -> home(true));
                 entertainment(ui);
                 break;
@@ -326,22 +329,16 @@ final class Gate {
                 ui.minor("Chọn lại", () -> render(atDoor ? Page.GATE : Page.REFLECT));
                 break;
             case WORK:
+                if (urgentChoice) {
+                    urgentWork(ui);
+                    break;
+                }
                 ui.title(manual ? "Bạn mở trình duyệt để làm gì?" : "Bạn mở để làm gì?");
                 ui.collapseLastWhileTyping();
                 field = ui.input("Nhập mục đích", "", false);
                 field.setSaveEnabled(false);
-                if (UsageMonitor.connected && !phase.night() && phase != Phase.REST) {
-                    recall = new CheckBox(context);
-                    recall.setText("Nhắc lại mục đích khi hết giờ");
-                    recall.setTextColor(Screen.WHITE);
-                    recall.setButtonTintList(android.content.res.ColorStateList.valueOf(Screen.PEACH));
-                    recall.setTextSize(15);
-                    recall.setMinHeight(ui.dp(48));
-                    recall.setSaveEnabled(false);
-                    ui.add(ui.body, recall, 2);
-                }
-                int prior = workCount(store.book, now());
-                ui.section(shortWork(phase, prior) ? "Đã vào " + prior + " lần trong 10 phút" : "Chọn thời gian");
+                if (UsageMonitor.connected) addRecall(ui, "Nhắc lại mục đích khi hết giờ");
+                ui.section("Chọn thời gian");
                 ui.collapseLastWhileTyping();
                 durations(ui, true);
                 workHint = ui.text("Mục đích chỉ dùng cho lượt này.", 15, Screen.MUTED, false);
@@ -382,17 +379,71 @@ final class Gate {
                 ui.scene(true, 60);
                 boolean working = store.work(app);
                 if (purpose != null) ui.detail("“" + purpose + "”");
-                ui.title(working ? "Xong việc chưa?" : "Đã hết giờ giải trí");
-                if (!store.canExtend(app)) ui.detail("Đến lúc đặt máy xuống.");
+                boolean extend = store.canExtend(app);
+                ui.title(working ? "Việc của bạn xong chưa?" : "Đã hết giờ giải trí");
+                if (store.urgent(app)) {
+                    ui.detail(extend ? "Bạn có thể gia hạn một lần." : "Đã hết 5 phút gia hạn.");
+                } else if (!extend) ui.detail("Đến lúc đặt máy xuống.");
                 ui.main(working ? "Xong rồi, thoát" : "Dừng lướt ngay", () -> {
                     if (working) home(false);
                     else finishSession();
                 });
                 if (!working) ui.detail(stopSummary());
-                if (store.canExtend(app)) ui.minor("Tôi cần thêm 5 phút", () -> enter(working, 5, true));
+                if (extend) ui.minor("Tôi cần thêm 5 phút", () -> enter(working, 5, true));
                 break;
         }
         refresh();
+    }
+
+    private void addRecall(Screen ui, String label) {
+        recall = new CheckBox(context);
+        recall.setText(label);
+        recall.setTextColor(Screen.WHITE);
+        recall.setButtonTintList(android.content.res.ColorStateList.valueOf(Screen.PEACH));
+        recall.setTextSize(15);
+        recall.setMinHeight(ui.dp(48));
+        recall.setSaveEnabled(false);
+        ui.add(ui.body, recall, 2);
+    }
+
+    private void workOption(Screen ui) {
+        boolean urgent = Rules.urgentWork(phase, workCount(store.book, now()));
+        ui.option(urgent ? "Tôi có việc gấp" : "Tôi có việc cần", () -> render(Page.WORK));
+    }
+
+    private void urgentWork(Screen ui) {
+        ui.accent(manual ? "Việc gấp · Trình duyệt" : "Việc gấp");
+        ui.title("Bạn cần bao lâu?");
+        int prior = workCount(store.book, now());
+        if (repeatedWork(phase, prior)) {
+            String last = store.recentUrgent(app);
+            ui.detail(last == null ? "Bạn đã vào làm việc " + prior + " lần trong 10 phút. Vẫn là việc lúc nãy?"
+                    : "Bạn vẫn đang làm việc này?\n“" + last + "”");
+        }
+        if (UsageMonitor.connected) {
+            addRecall(ui, "Nhắc mục đích khi hết giờ và khi mở lại trong 10 phút");
+            field = ui.input("Bạn cần làm gì?", "", false);
+            field.setSaveEnabled(false);
+            field.setVisibility(android.view.View.GONE);
+            recall.setOnCheckedChangeListener((box, checked) -> {
+                field.setVisibility(checked ? android.view.View.VISIBLE : android.view.View.GONE);
+                if (checked) {
+                    field.requestFocus();
+                    EditText input = field;
+                    input.post(() -> context.getSystemService(InputMethodManager.class)
+                            .showSoftInput(input, InputMethodManager.SHOW_IMPLICIT));
+                } else {
+                    field.setText("");
+                    field.setError(null);
+                    context.getSystemService(InputMethodManager.class)
+                            .hideSoftInputFromWindow(field.getWindowToken(), 0);
+                }
+            });
+        }
+        durations(ui, true);
+        ui.detail(UsageMonitor.connected ? "Hết giờ, bạn được gia hạn 5 phút một lần."
+                : "Đang dùng thủ công. ANTI sẽ không gửi nhắc hết giờ.");
+        ui.main("Thôi, không mở nữa", () -> home(true));
     }
 
     private void label(Screen ui) {
@@ -481,7 +532,7 @@ final class Gate {
             ui.scene(true, evening ? 40 : 0);
             if (evening) label(ui);
             ui.title(quiet ? "Bạn có cần mở lúc này?" : "Bạn đang cần gì?");
-            ui.option("Tôi có việc cần", () -> render(Page.WORK));
+            workOption(ui);
             ui.link("Lựa chọn khác", () -> { more = true; render(Page.GATE); });
             ui.main("Thôi, không mở nữa", () -> home(true));
             if (!quiet) entertainment(ui);
@@ -492,7 +543,7 @@ final class Gate {
         else if (recent > 0) ui.accent(recent == 1 ? "Lần thứ hai trong 10 phút" : "Nhiều lần mở trong 10 phút");
         ui.title("Bạn đang cần gì?");
         needs(ui);
-        ui.option("Tôi có việc cần", () -> render(Page.WORK));
+        workOption(ui);
         ui.link("Tôi cần hỗ trợ", () -> render(Page.SUPPORT));
         ui.main("Thôi, không mở nữa", () -> home(true));
         entertainment(ui);
@@ -520,17 +571,15 @@ final class Gate {
     private void durations(Screen ui, boolean work) {
         LinearLayout row = ui.row();
         for (int minutes : work ? Ticket.WORK : Ticket.ONCE) {
-            if (!allowed(phase, work, minutes, false)) continue;
-            boolean urgent = work && shortWork(phase, workCount(store.book, now()));
-            if (urgent && minutes != 1) continue;
-            Button b = ui.button(urgent ? "Việc gấp · 1 phút" : minutes + " phút", false,
+            if (!allowed(phase, work, minutes, false, urgentChoice)) continue;
+            Button b = ui.button(minutes + " phút", false,
                     () -> enter(work, minutes, false));
             if (work) b.setTextSize(ui.small ? 14 : 15);
             ui.half(row, b);
         }
         ui.add(ui.body, row, 12);
         row.setPadding(0, 0, 0, ui.dp(12));
-        if (phase == Phase.WIND_DOWN) ui.detail("Kết thúc chậm nhất lúc " + clock(store.book.bed) + ".");
+        if (phase == Phase.WIND_DOWN && !urgentChoice) ui.detail("Kết thúc chậm nhất lúc " + clock(store.book.bed) + ".");
     }
 
     private void answer(Reply answer) {
@@ -545,13 +594,22 @@ final class Gate {
 
     private void enter(boolean work, int minutes, boolean extra) {
         if (done) return;
-        if (phase != store.phase() || !allowed(phase, work, minutes, extra)
+        boolean urgent = extra ? store.urgent(app) : urgentChoice;
+        if (phase != store.phase() || !allowed(phase, work, minutes, extra, urgent)
+                || (work && !extra && urgent != Rules.urgentWork(phase, workCount(store.book, now())))
                 || (extra && !store.canExtend(app)) || (joining && store.playLeft() == 0)
                 || (!work && !extra && waitLeft() > 0)) {
             root();
             return;
         }
-        if (work && !extra && !Ticket.hasPurpose(field.getText().toString())) {
+        boolean wantsReminder = recall != null && recall.isChecked();
+        if (work && !extra && (!urgentChoice || wantsReminder)
+                && !Ticket.hasPurpose(field.getText().toString())) {
+            if (urgentChoice) {
+                field.setError("Nhập ít nhất 2 chữ cái hoặc chữ số.");
+                field.requestFocus();
+                return;
+            }
             workHint.setTextColor(Screen.PEACH);
             workHint.setText("Nhập ít nhất 2 chữ cái hoặc chữ số.");
             TextView hint = workHint;
@@ -570,8 +628,8 @@ final class Gate {
         }
         String note = null;
         if (work && extra) note = purpose;
-        else if (work && recall != null && recall.isChecked()) note = field.getText().toString();
-        if (!store.enter(app, work, minutes, extra, note)) {
+        else if (work && wantsReminder) note = field.getText().toString();
+        if (!store.enter(app, work, minutes, extra, note, urgentChoice)) {
             root();
             return;
         }

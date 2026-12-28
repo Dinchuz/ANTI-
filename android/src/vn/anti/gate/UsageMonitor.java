@@ -96,7 +96,7 @@ public final class UsageMonitor extends Service {
     }
 
     private boolean ready() {
-        return usage != null && Reminders.usage(this) && Reminders.notifications(this);
+        return usage != null && Reminders.usage(this) && Reminders.remindersEnabled(this);
     }
 
     @Override public int onStartCommand(Intent command, int flags, int id) {

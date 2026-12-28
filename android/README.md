@@ -1,19 +1,27 @@
-# ANTI 2.6 cho Android
+# ANTI 2.6.2 cho Android
 
 ## Cài cập nhật
 
-1. Dùng Android 8 trở lên. Xuất bản sao lưu từ ANTI đang dùng, rồi tải [ANTI-2.6.apk](https://github.com/Dinchuz/ANTI-/releases/download/android-v2.6/ANTI-2.6.apk) về điện thoại. Giữ nguyên ANTI cũ. Mở tệp và chọn **Cập nhật**. Nếu Android báo xung đột chữ ký, dừng ở đó để giữ dữ liệu. [Cài ứng dụng từ tệp APK](https://support.google.com/android/answer/9457058?hl=vi).
-2. Nếu Trợ năng của bản cũ còn bật, tắt riêng ANTI trước khi thử Techcombank. Bản 2.6 không cung cấp dịch vụ Trợ năng, không cần MacroDroid. **Tự hiện** cần quyền hiển thị trên ứng dụng khác. Một số app ngân hàng có thể hạn chế quyền này. Nếu có cảnh báo, dừng đăng nhập và làm theo [hướng dẫn của Techcombank](https://techcombank.com/thong-tin/thong-bao/thong-bao-nang-cap-bao-mat-tren-thiet-bi-android). Khả năng tương thích có thể khác nhau giữa các thiết bị.
+1. Dùng Android 8 trở lên. Xuất bản sao lưu từ ANTI đang dùng, rồi tải [ANTI-2.6.2.apk](https://github.com/Dinchuz/ANTI-/releases/download/android-v2.6.2/ANTI-2.6.2.apk) về điện thoại. Giữ nguyên ANTI cũ. Mở tệp và chọn **Cập nhật**. Nếu Android báo xung đột chữ ký, dừng ở đó để giữ dữ liệu. [Cài ứng dụng từ tệp APK](https://support.google.com/android/answer/9457058?hl=vi).
+2. Nếu Trợ năng của bản cũ còn bật, tắt riêng ANTI trước khi thử Techcombank. Bản 2.6.2 không cung cấp dịch vụ Trợ năng, không cần MacroDroid. **Tự hiện** cần quyền hiển thị trên ứng dụng khác. Một số app ngân hàng có thể hạn chế quyền này. Nếu có cảnh báo, dừng đăng nhập và làm theo [hướng dẫn của Techcombank](https://techcombank.com/thong-tin/thong-bao/thong-bao-nang-cap-bao-mat-tren-thiet-bi-android). Chưa kiểm thử với ngân hàng trên điện thoại thật.
 3. Vào **Cài đặt → Giờ ngủ**. Kiểm tra giờ đi ngủ và thức dậy. Bản mới giữ lịch cũ, máy cài mới dùng 23 giờ đến 6 giờ. Đổi lịch hay chế độ sẽ hủy các hẹn giờ của ANTI.
 4. Trong **Trình duyệt**, chọn **Tối và khi nghỉ** nếu cần nhắc lúc lên giường. **Thủ công** chỉ hỏi khi mở qua ANTI. **Chỉ khi nghỉ** chỉ gửi nhắc khi đang nghỉ. **Cả ngày** nhắc cả ban ngày. Đổi mức nhắc sẽ kết thúc hẹn giờ trình duyệt.
 5. Chọn **Cài đặt → Ứng dụng → ＋ Thêm ứng dụng**. Tìm tên ứng dụng, chọn mức nhắc và bấm **Áp dụng ngay**. Cài mới vẫn có sẵn TikTok, Facebook, Instagram, X và Threads. Bản cập nhật giữ các lựa chọn cũ và các thay đổi đang chờ.
 
 ## Tự hiện khi mở biểu tượng gốc
 
-1. Chọn **Thiết lập tự hiện** hoặc **Cài đặt → Kiểm tra**. Cấp quyền truy cập dữ liệu sử dụng và thông báo nếu chưa có.
+1. Sau khi cập nhật, mở lại ANTI. Nếu tính năng đã dừng, chọn **Thiết lập tự hiện → Bật tự hiện**. Bạn cũng có thể vào **Cài đặt → Kiểm tra**. Cấp quyền truy cập dữ liệu sử dụng và thông báo nếu chưa có.
 2. Bấm **Mở quyền hiển thị**, chọn ANTI trong danh sách Android rồi bật **Hiển thị trên ứng dụng khác**. Quay lại ANTI, bấm **Bật tự hiện**. Tính năng mặc định tắt, kể cả khi nâng cấp từ bản chỉ gửi thông báo.
 3. Mở một ứng dụng đã chọn khi không còn hẹn giờ. ANTI thử mở màn hình hỏi mục đích sau khi nhận diện lần mở. Nội dung ứng dụng có thể hiện trước trong chốc lát. Bấm **Thôi, không mở nữa** để về màn hình chính. Nếu chọn hẹn giờ và vẫn ở ứng dụng lúc hết hạn, ANTI sẽ hỏi lại.
 4. Tại **Cài đặt → Kiểm tra** bạn có thể chuyển sang chỉ gửi thông báo hoặc tắt nhắc tự động ngay. Cả hai lựa chọn vẫn giữ quyền Android. Muốn thu hồi, vào **Quản lý quyền trên điện thoại → Hiển thị trên ứng dụng khác → ANTI** và tắt.
+
+## Ẩn thẻ “Đang bật nhắc tự động”
+
+1. Mở **Cài đặt → Kiểm tra → Ẩn thông báo trạng thái**. Nếu vừa cập nhật, mở **Thiết lập tự hiện** và chọn **Bật tự hiện** nếu cần.
+2. Trên màn hình Android, tắt riêng **Trạng thái ANTI**. Giữ bật thông báo chung của ANTI và **Nhắc khi mở và hết giờ**. Nếu máy mở danh sách kênh, chọn đúng **Trạng thái ANTI**.
+3. Quay lại ANTI. Khi thấy **Đã bật tự hiện** và **Hiện lại thông báo trạng thái**, thử mở ứng dụng đã chọn khi không còn hẹn giờ. Bạn có thể bật lại thẻ ở cùng chỗ.
+
+Android quản lý [cài đặt từng kênh](https://developer.android.com/develop/ui/compose/notifications/channels). ANTI vẫn khai báo thông báo dịch vụ tiền cảnh với hệ thống. Máy có thể hiển thị ANTI trong danh sách ứng dụng đang hoạt động. Bạn luôn có thể dừng ở **Cài đặt → Kiểm tra → Tắt nhắc tự động**.
 
 ## Cách dùng khác
 
@@ -32,7 +40,7 @@
 
 - **Siết có hiệu lực ngay. Nới chờ 24 giờ.** Áp dụng khi tắt nhắc một ứng dụng, giảm mức nhắc trình duyệt, tắt Giờ ngủ, thu hẹp khung giờ ngủ hoặc giảm thời gian chờ.
 - Thay đổi đang chờ hiện ở đầu **Cài đặt** kèm giờ có hiệu lực. Chạm vào để hủy và giữ luật hiện tại. Với ứng dụng, bạn cũng có thể mở mức nhắc và chọn **Hủy thay đổi đang chờ**.
-- Bạn luôn có thể vào 1 phút cho việc gấp, kết thúc nghỉ sớm, tắt nhắc và xóa sạch dữ liệu. Xóa sạch đưa luật về mặc định.
+- Bạn luôn có thể chọn 1, 5 hoặc 10 phút cho việc gấp, kết thúc nghỉ sớm, tắt nhắc và xóa sạch dữ liệu. Xóa sạch đưa luật về mặc định.
 - Nhập bản sao lưu khôi phục sổ ngay. Luật trong tệp lỏng hơn luật hiện tại vẫn chờ 24 giờ. Thay đổi đang chờ trong tệp nếu còn phù hợp sẽ tính lại thời gian chờ, giữ hạn cũ khi trùng với thay đổi đang chờ trên máy.
 - Mốc 24 giờ tính theo đồng hồ của máy. Chỉnh đồng hồ tới trước sẽ làm luật nới sớm hơn. ANTI không chống lại việc này.
 
@@ -52,16 +60,18 @@
 ## Dùng hằng ngày
 
 - **Khi lướt theo phản xạ**, chọn **Thôi, không mở nữa** để về màn hình chính. Mệt, Chán, Căng thẳng và Cô đơn đều dẫn đến một việc nhỏ. Sửa từng việc trong **Cài đặt → Việc thay thế**. Có thể chọn việc khác nhau cho ban ngày và buổi tối.
-- **Dừng lướt ngay** xóa thời gian còn lại của mọi lượt dùng và đưa bạn về màn hình chính. Trong **Cài đặt → Khi dừng lướt** chọn **Chỉ thoát** hoặc nghỉ 5, 10, 15 phút. Mặc định trên máy mới là 5 phút. Thay đổi này có hiệu lực cho lần dừng tiếp theo. Khi nghỉ bạn vẫn có thể vào 1 phút để làm việc gấp hoặc kết thúc nghỉ sớm.
+- **Dừng lướt ngay** xóa thời gian còn lại của mọi lượt dùng và đưa bạn về màn hình chính. Trong **Cài đặt → Khi dừng lướt** chọn **Chỉ thoát** hoặc nghỉ 5, 10, 15 phút. Mặc định trên máy mới là 5 phút. Thay đổi này có hiệu lực cho lần dừng tiếp theo. Khi nghỉ bạn vẫn có thể vào làm việc gấp hoặc kết thúc nghỉ sớm.
 - Thêm **Dừng lướt** vào bảng điều khiển Android để dừng bằng một chạm. Bấm lại trong khi đang nghỉ giữ nguyên giờ kết thúc. Nhấn giữ biểu tượng ANTI → **Dừng lướt** mở màn hình xác nhận.
 - **Tôi cần hỗ trợ** có hai hướng. Khi bị cuốn theo, chọn cảm giác để xem một việc thay thế. Khi có thôi thúc, bạn có thể đổi chỗ và chọn nghỉ 10 phút, hoặc 15 phút nếu đã đặt 15. Bạn có thể quay lại mà không chọn nghỉ. ANTI không ghi lý do.
 - **Đến giờ nghỉ rồi** có hai nút chính. **Đặt máy xuống** kết thúc các lượt. **Tôi có việc gấp** dẫn tới hẹn giờ cho ứng dụng đang mở, hoặc trình duyệt nếu xuất phát từ ANTI.
+- **Việc gấp** khi đang nghỉ, trong giờ ngủ hoặc khi vào làm việc nhiều lần liên tiếp cho phép chọn **1, 5 hoặc 10 phút** ngay, không bắt buộc nhập lý do. Khi bật nhắc và vẫn ở ứng dụng lúc hết giờ, bạn có thể chọn **Xong rồi, thoát** hoặc **Tôi cần thêm 5 phút** một lần. Thời gian nghỉ vẫn chạy. Gia hạn chỉ áp dụng cho lượt việc gấp đó, kể cả khi thời gian nghỉ đã hết.
+- Nếu bạn chọn làm việc nhiều lần trong 10 phút, ANTI nhắc bạn kiểm tra lại mục đích. Khi bật nhắc mục đích cho việc gấp, nội dung chỉ ở bộ nhớ tạm, hiện khi hết giờ và khi chọn lại việc gấp trên cùng ứng dụng trong vòng 10 phút từ lúc bắt đầu. Lượt làm việc mới thay lời nhắc cũ. Thông báo không chứa mục đích. Nếu tắt nhắc, bạn vẫn có thể chọn thời gian nhưng ANTI không tự hỏi khi hết giờ.
 - **Khi vừa quyết định dừng** rồi lại mở app có áp dụng cửa trong 3 phút, ANTI có thể thay cửa thường bằng một lời nhắc duy nhất. Nếu đã chọn việc thay thế, ANTI nhắc lại việc đó. Giờ ngủ, thời gian nghỉ và vé làm việc đang chạy được ưu tiên. Việc chuyển app không làm tăng giờ giải trí.
-- **Khi có việc**, nhập mục đích có ít nhất 2 chữ cái hoặc chữ số và chọn thời gian. Bật **Nhắc lại mục đích khi hết giờ** cho từng lượt nếu muốn. Khi còn ở ứng dụng lúc hết giờ, xem lại việc đã nhập trên màn hình ANTI. Nếu chỉ nhận thông báo, chạm vào trong vòng 1 phút. Tùy chọn này tắt sẵn, chỉ có khi đang bật nhắc và ngoài giờ ngủ, ngoài lúc nghỉ. Nội dung chỉ nằm trong bộ nhớ tạm, không vào sổ, tệp hay thông báo. Nếu tiến trình bị dừng, lời nhắc sẽ mất. Ban ngày có các mức 1, 5, 10 và 15 phút. Mỗi ứng dụng có vé làm việc riêng. Trong 10 phút, từ lượt thứ 3 ban ngày hoặc thứ 2 khi chuẩn bị ngủ và trong giờ ngủ, mỗi lượt chỉ còn 1 phút. Cách đếm này gộp các ứng dụng.
+- **Tôi có việc cần** dành cho công việc thông thường. Hãy nhập mục đích có ít nhất 2 chữ cái hoặc chữ số và chọn thời gian. Bật **Nhắc lại mục đích khi hết giờ** cho từng lượt nếu muốn. Khi còn ở ứng dụng lúc hết giờ, xem lại việc đã nhập trên màn hình ANTI. Nếu chỉ nhận thông báo, chạm vào trong vòng 1 phút. Tùy chọn này tắt sẵn, chỉ có khi đang bật nhắc và ngoài giờ ngủ, ngoài lúc nghỉ. Nội dung chỉ nằm trong bộ nhớ tạm, không vào sổ, tệp hay thông báo. Nếu tiến trình bị dừng, lời nhắc sẽ mất. Ban ngày có các mức 1, 5, 10 và 15 phút. Mỗi ứng dụng có vé làm việc riêng. Trong 10 phút, từ lượt thứ 3 ban ngày hoặc thứ 2 khi chuẩn bị ngủ, ANTI chuyển sang hỏi bạn có việc gấp không. Cách đếm này gộp các ứng dụng. Gia hạn không tính là một lượt làm việc mới.
 - **Khi chọn giải trí**, vé 5, 10 hoặc 15 phút dùng chung một giờ kết thúc. Khi dùng lối tắt, mở ứng dụng khác vẫn qua ANTI. Nếu chọn giải trí, bạn chỉ được dùng thời gian còn lại. Khi còn thời gian, mở biểu tượng gốc thường không nhận thêm lời nhắc. Đồng hồ tiếp tục chạy khi bạn rời ứng dụng. Đến hạn khi vẫn ở ứng dụng, bạn có thể gia hạn một lần 5 phút vào ban ngày. Bạn luôn có thể chủ động mở một phiên mới.
 - **Khi mở liên tục**, sau hai quyết định vào hoặc quay ra trong 10 phút, nút giải trí ở lần hỏi tiếp theo sẽ chờ 10 giây. Chỉnh xuống 5 giây hoặc tắt trong **Cài đặt → Mở liên tục**. Khi bật chờ, đổi ứng dụng 3 lần trong 3 phút và vẫn còn vé giải trí có thể hiện lời nhắc dừng. Tiếp tục sẽ giữ nguyên giờ kết thúc. Việc cần, nghỉ và quay ra dùng được ngay.
-- **Trong 30 phút trước giờ ngủ**, vé mới tối đa 5 phút và không được gia hạn nếu nhắc nghỉ đang bật. Vé ban ngày kết thúc chậm nhất lúc đến giờ ngủ. Trong khung giờ ngủ, cửa chỉ cho vào làm việc 1 hoặc 5 phút. Các ứng dụng không chọn vẫn hoạt động bình thường.
-- **Chỉ việc gấp tối nay** nằm trong Giờ ngủ, mặc định tắt. Khi bật, từ 30 phút trước giờ ngủ đến giờ dậy chỉ có lối vào 1 phút cho việc gấp. Đã bật thì giữ đến giờ dậy, rồi lịch thường tự áp dụng trở lại. Tùy chọn này không đổi chế độ trình duyệt.
+- **Trong 30 phút trước giờ ngủ**, lượt giải trí và việc thông thường tối đa 5 phút, không gia hạn nếu nhắc nghỉ đang bật. Các lượt này kết thúc chậm nhất lúc đến giờ ngủ. Việc gấp vẫn được dùng đủ thời gian đã chọn. Trong khung giờ ngủ, chỉ có lối vào cho việc gấp. Các ứng dụng không chọn vẫn hoạt động bình thường.
+- **Chỉ việc gấp tối nay** nằm trong Giờ ngủ, mặc định tắt. Khi bật, từ 30 phút trước giờ ngủ đến giờ dậy chỉ có lối vào cho việc gấp. Đã bật thì giữ đến giờ dậy, rồi lịch thường tự áp dụng trở lại. Tùy chọn này không đổi chế độ trình duyệt.
 
 ## Hiểu kết quả
 
@@ -83,7 +93,7 @@
 - Khi bạn bật nhắc, ANTI chạy dịch vụ tiền cảnh có thông báo trạng thái, có thể tốn thêm pin. ANTI đọc sự kiện chuyển ứng dụng từ [UsageStatsManager](https://developer.android.com/reference/android/app/usage/UsageStatsManager) khi màn hình mở khóa, thường sau khoảng 0,42 giây ở chế độ tự hiện và 1,2 giây ở chế độ thông báo. Trước khi tự hiện, ANTI kiểm tra lại sau ít nhất 0,13 giây. Đây là khoảng giữa các lần kiểm tra, thời gian hiện thực tế tùy máy. Trên Android 15 trở lên, truy vấn dùng [bộ lọc tên gói](https://developer.android.com/reference/android/app/usage/UsageEventsQuery.Builder). Trên Android cũ hơn, kết quả có thể chứa ứng dụng khác và ANTI loại chúng ngay trong bộ nhớ. Không ghi vào sổ lịch sử của các ứng dụng ngoài phạm vi. Mốc chẩn đoán chỉ lưu thời gian và loại kết quả mới nhất.
 - Bản này không dùng Internet, không đọc nội dung màn hình và không lưu địa chỉ web. Thông báo không chứa tên ứng dụng hay mục đích làm việc. Quyền hiển thị là quyền nhạy cảm. ANTI dùng ngoại lệ SYSTEM_ALERT_WINDOW để mở màn hình riêng của mình khi bạn bật tính năng. Mã không tạo lớp phủ trên ứng dụng khác và không dùng thông báo toàn màn hình. Xem [giới hạn hoạt động từ nền của Android](https://developer.android.com/guide/components/activities/secure-bal).
 - Lời nhắc trình duyệt áp dụng cho cả ứng dụng, kể cả khi bạn chỉ tra cứu bình thường. ANTI không phân loại nội dung, lọc website hay phát hiện hành vi cá nhân. Trình duyệt nhúng trong app, ứng dụng nhân bản, bản Lite và chia đôi màn hình có thể không kích hoạt đúng. Khởi động lại máy sẽ kết thúc vé và lần nghỉ.
-- Dữ liệu lưu cục bộ gồm quyết định tại cửa, thời điểm, câu trả lời, ghi chú, cài đặt, luật đang chờ, các đêm ANTI chạy trọn và đêm tự ghi. Lựa chọn Chỉ việc gấp tối nay không đưa vào bản sao lưu. Tệp .anti không mã hóa, hãy giữ ở bộ nhớ riêng. Bản 2.6 đọc được các tệp từ 1.0 đến 2.6. Định dạng 6 bổ sung cách dừng. Các bản trước 2.4 không đọc được định dạng này. Nhập cần xác nhận, thay sổ và cài đặt, hủy vé và lần nghỉ. Xóa sạch dữ liệu trong app không xóa tệp đã xuất.
+- Dữ liệu lưu cục bộ gồm quyết định tại cửa, thời điểm, câu trả lời, ghi chú, cài đặt, luật đang chờ, các đêm ANTI chạy trọn và đêm tự ghi. Lựa chọn Chỉ việc gấp tối nay không đưa vào bản sao lưu. Tệp .anti không mã hóa, hãy giữ ở bộ nhớ riêng. Bản 2.6.2 đọc được các tệp từ 1.0 đến 2.6.2. Định dạng 6 bổ sung cách dừng. Các bản trước 2.4 không đọc được định dạng này. Nhập cần xác nhận, thay sổ và cài đặt, hủy vé và lần nghỉ. Xóa sạch dữ liệu trong app không xóa tệp đã xuất.
 
 ## Kiểm tra và đóng gói trên Windows
 
@@ -94,4 +104,4 @@ Mã Java thuần, không dùng thư viện ngoài. Dùng JDK 21, Android SDK Pla
 .\android\build.ps1
 ```
 
-Tệp xuất ở `android\build\ANTI-2.6.apk`. Giữ khóa ký và mật khẩu được Windows DPAPI bảo vệ trong `%LOCALAPPDATA%\ANTI\signing` để ký tiếp các bản cập nhật. Không đưa thư mục này vào mã nguồn hay bản chia sẻ.
+Tệp xuất ở `android\build\ANTI-2.6.2.apk`. Giữ khóa ký và mật khẩu được Windows DPAPI bảo vệ trong `%LOCALAPPDATA%\ANTI\signing` để ký tiếp các bản cập nhật. Không đưa thư mục này vào mã nguồn hay bản chia sẻ.

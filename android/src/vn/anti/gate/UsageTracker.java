@@ -66,6 +66,7 @@ final class UsageTracker {
     static Prompt choose(boolean guarded, Rules.Phase phase, boolean valid, boolean work,
                          boolean expired, boolean switching, boolean reminder) {
         if (valid && work) return Prompt.NONE;
+        if (expired && work) return Prompt.EXPIRED;
         if (guarded && phase == Rules.Phase.REST) return Prompt.REST;
         if (guarded && phase.night()) return Prompt.NIGHT;
         if (expired) return Prompt.EXPIRED;

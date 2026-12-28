@@ -13,6 +13,20 @@ final class Purposes {
 
     private final HashMap<Target, Note> notes = new HashMap<>();
 
+    // Only the latest explicitly requested urgent reminder, never shared across apps.
+    private Target lastApp;
+    private Note lastUrgent;
+
+    void rememberUrgent(Target app, long now, String text) {
+        lastApp = app;
+        lastUrgent = Ticket.hasPurpose(text) ? new Note(text.trim(), now + 10 * Rules.MINUTE) : null;
+    }
+
+    String recentUrgent(Target app, long now) {
+        expire(now);
+        return app.equals(lastApp) && lastUrgent != null ? lastUrgent.text : null;
+    }
+
     void replace(Target app, long until, String optedInText) {
         notes.remove(app);
         if (Ticket.hasPurpose(optedInText)) notes.put(app, new Note(optedInText.trim(), until));
@@ -25,7 +39,10 @@ final class Purposes {
         return now - until <= GRACE ? note.text : null;
     }
 
-    void expire(long now) { notes.values().removeIf(note -> now - note.until > GRACE); }
+    void expire(long now) {
+        notes.values().removeIf(note -> now - note.until > GRACE);
+        if (lastUrgent != null && now >= lastUrgent.until) lastUrgent = null;
+    }
     void remove(Target app) { notes.remove(app); }
-    void clear() { notes.clear(); }
+    void clear() { notes.clear(); lastUrgent = null; lastApp = null; }
 }

@@ -300,13 +300,13 @@ public final class SettingsActivity extends Activity {
         }
         if (store.tonight()) {
             screen.section(windDown(b) + " – " + clock(b.wake) + " · Chỉ việc gấp tối nay");
-            line("Từ 30 phút trước giờ ngủ, chỉ còn 1 phút mỗi lần cho việc gấp. Bạn đã chọn điều này lúc tỉnh táo, nên nó giữ đến " + clock(b.wake) + " rồi tự trở lại lịch thường.");
+            line("Chỉ cho phép việc gấp trong 1, 5 hoặc 10 phút, thêm 5 phút một lần. Chế độ này giữ đến " + clock(b.wake) + " rồi tự trở lại lịch thường.");
         } else if (b.guard) {
-            line("Bật “Chỉ việc gấp tối nay” để giới hạn còn 1 phút mỗi lượt từ " + windDown(b) + " đến " + clock(b.wake) + " cho riêng đêm này.");
+            line("Bật “Chỉ việc gấp tối nay” để ngừng giải trí từ " + windDown(b) + " đến " + clock(b.wake) + " cho riêng đêm này.");
             screen.section("Từ " + windDown(b) + " · Chuẩn bị ngủ");
-            line("Lượt mới tối đa 5 phút và kết thúc chậm nhất lúc " + clock(b.bed) + ".");
+            line("Trừ việc gấp, lượt mới tối đa 5 phút và kết thúc chậm nhất lúc " + clock(b.bed) + ".");
             screen.section("Từ " + clock(b.bed) + " · Giờ ngủ");
-            line("Chỉ còn lối vào cho việc cần, tối đa 5 phút. Lần tiếp theo trong 10 phút chỉ còn 1 phút.");
+            line("Việc gấp có thể chọn 1, 5 hoặc 10 phút và thêm 5 phút một lần.");
         } else line("Đang tắt. Các ứng dụng vẫn dùng quy tắc ban ngày.");
         line(b.web == Web.MANUAL ? "Mở trình duyệt trực tiếp vẫn tự do cả đêm." : "Trình duyệt · " + webLabel(b.web));
         line("Đổi lịch hay chế độ sẽ kết thúc các lượt đang dùng.");
@@ -337,7 +337,7 @@ public final class SettingsActivity extends Activity {
         line("Khi bật chờ, ANTI cũng nhắc nếu bạn đổi ứng dụng 3 lần trong 3 phút và vẫn còn giờ giải trí.");
         line("Trong 3 phút sau khi bạn chọn dừng, ANTI có thể nhắc lại một lần khi mở ứng dụng đã chọn. Việc cần vẫn vào được.");
         screen.section("Khi vào để làm việc");
-        line("Trong 10 phút, từ lượt thứ 3 ban ngày hoặc thứ 2 buổi tối, mỗi lượt chỉ còn 1 phút. Quy tắc này độc lập với thời gian chờ.");
+        line("Trong 10 phút, từ lượt thứ 3 ban ngày hoặc thứ 2 khi chuẩn bị ngủ, ANTI hỏi lại mục đích. Nếu có việc gấp, bạn vẫn chọn được 1, 5 hoặc 10 phút.");
     }
 
     private void rest(Ledger b) {
@@ -350,7 +350,7 @@ public final class SettingsActivity extends Activity {
                 refresh();
             });
         }
-        if (b.restMinutes > 0) line(b.restScope() + " Khi đi qua ANTI, mỗi lượt việc gấp có 1 phút.");
+        if (b.restMinutes > 0) line(b.restScope() + " Việc gấp có thể chọn 1, 5 hoặc 10 phút và thêm 5 phút một lần.");
         else line("Có thể mở lại ngay theo các quy tắc hiện tại.");
         screen.option("Trình duyệt · " + webLabel(b.web), () -> open(Page.WEB));
         screen.section("Dừng từ bảng điều khiển");

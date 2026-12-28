@@ -1,10 +1,16 @@
-# ANTI 2.6 cho Android
+# ANTI 2.6.2 cho Android
 
 Mở mạng xã hội theo thói quen? ANTI giúp bạn dừng một nhịp để chọn quay ra, làm việc cần làm hoặc hẹn giờ giải trí. Bạn chọn ứng dụng muốn được nhắc và giờ đi ngủ của mình.
 
-**[Tải ANTI-2.6.apk](https://github.com/Dinchuz/ANTI-/releases/download/android-v2.6/ANTI-2.6.apk)** · [Hướng dẫn cài đặt và kiểm tra tệp](https://github.com/Dinchuz/ANTI-/releases/tag/android-v2.6)
+**[Tải ANTI-2.6.2.apk](https://github.com/Dinchuz/ANTI-/releases/download/android-v2.6.2/ANTI-2.6.2.apk)** · [Hướng dẫn cài đặt và kiểm tra tệp](https://github.com/Dinchuz/ANTI-/releases/tag/android-v2.6.2)
 
 Dành cho Android 8 trở lên. Bản thử nghiệm tiếng Việt, hoạt động ngoại tuyến, không cần tài khoản.
+
+## Có gì mới trong 2.6.2?
+
+- **Ẩn thông báo trạng thái** trong **Cài đặt → Kiểm tra**. Tắt riêng kênh **Trạng thái ANTI** trên điện thoại. Giữ bật thông báo chung và **Nhắc khi mở và hết giờ** để ANTI tiếp tục chạy nền.
+- **Tôi có việc gấp** cho chọn 1, 5 hoặc 10 phút. Nếu chưa xong, bạn có thể thêm 5 phút một lần. Bạn cũng có thể nhờ ANTI nhắc lại mục đích khi mở lại trong 10 phút.
+- [Tải ảnh QR để chia sẻ](https://github.com/Dinchuz/ANTI-/releases/download/android-v2.6.2/ANTI-2.6.2-QR-Facebook.png)
 
 ## Dùng thử
 
@@ -25,7 +31,7 @@ Khi góp ý, vui lòng cho biết dòng máy, phiên bản Android và bước g
 
 Xem [hướng dẫn sử dụng và đóng gói](android/README.md), [mã Java](android/src/vn/anti/gate) và [bộ kiểm thử](android/tests/TicketTest.java).
 
-Bản 2.6 dùng JDK 21, Android SDK Platform 36 và Build Tools 36.0.0. Trên Windows, đặt biến môi trường `JAVA_HOME` và `ANDROID_HOME`, sau đó chạy từ thư mục gốc của dự án trong PowerShell.
+Bản 2.6.2 dùng JDK 21, Android SDK Platform 36 và Build Tools 36.0.0. Trên Windows, đặt biến môi trường `JAVA_HOME` và `ANDROID_HOME`, sau đó chạy từ thư mục gốc của dự án trong PowerShell.
 
 ```powershell
 .\android\test.ps1

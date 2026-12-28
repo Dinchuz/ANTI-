@@ -18,7 +18,7 @@ $job = Join-Path $work ([Guid]::NewGuid().ToString("N"))
 $generated = Join-Path $job 'generated'
 $classes = Join-Path $job 'classes'
 New-Item -ItemType Directory -Force -Path $generated,$classes | Out-Null
-$apk = Join-Path $work 'ANTI-2.6.apk'
+$apk = Join-Path $work 'ANTI-2.6.2.apk'
 
 Invoke-BuildTool "$tools\aapt2.exe" compile --dir "$PSScriptRoot\res" -o "$job\resources.zip"
 Invoke-BuildTool "$tools\aapt2.exe" link -I $api -o "$job\resources.apk" --java $generated --manifest "$PSScriptRoot\AndroidManifest.xml" "$job\resources.zip"
